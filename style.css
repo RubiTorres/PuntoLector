@@ -1,0 +1,997 @@
+/* ========================================= */
+/* 1. Base y Utilidades */
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: #0f0f1e; /* Fondo oscuro principal */
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+/* Contenedor principal para centrar el contenido */
+.main-container {
+    max-width: 1400px; /* Ancho máximo para el contenido principal */
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Mensajes de bienvenida o alertas */
+.welcome-msg {
+    text-align: center;
+    font-size: 1.2rem;
+    font-style: "Lucida Console", Monospace;
+    color: #ffffff;
+    margin-bottom: .5rem;
+}
+
+/* Títulos de sección */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin: 3rem 0 2rem;
+    color: #fff;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background: #9b59b6;
+    display: block;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* ========================================= */
+/* 2. Navegación (Header) - Versión consolidada */
+/* ========================================= */
+
+nav {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 0.8rem 5%; /* Ajuste de padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100; /* Asegura que la nav esté por encima del carrusel y otros elementos */
+}
+
+/* Enlace del logo y la marca */
+.brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+}
+
+.logo {
+    width: 50px; /* Un poco más pequeño para alinear mejor */
+    height: 50px;
+    border-radius: 30%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #fff;
+}
+
+/* Contenedor de enlaces de navegación */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Espacio entre los iconos */
+}
+
+/* Mensaje de bienvenida (antes estaba dentro de un <p>) */
+.welcome-msg {
+    font-style: italic;
+    color: #ccc;
+    margin-right: 1.5rem; /* Espacio entre el saludo y los iconos */
+    white-space: nowrap; /* Evita que el saludo se parta */
+}
+
+.welcome-msg strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Estilo para los nuevos enlaces de iconos */
+.nav-icon-link {
+    display: inline-block;
+    font-size: 1.4rem; /* Tamaño del emoji/icono */
+    color: #ddd;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.nav-icon-link:hover {
+    background: #9b59b6; /* Color de acento al pasar el ratón */
+    color: white;
+}
+
+/* Elimina el margen de los enlaces de texto que ahora son iconos */
+.nav-links a, .nav-links span {
+    margin-left: 0; 
+}
+
+/* ========================================= */
+/* 3. Carrusel Promocional */
+/* ========================================= */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 20px; /* Espacio entre el carrusel y el contenido */
+    transition: all 0.5s ease-in-out; /* Transición suave para el tamaño */
+    height: 70vh; /* Altura inicial del carrusel */
+}
+
+.carousel-container.scrolled {
+    height: 30vh; /* Altura minimizada al hacer scroll */
+    margin-bottom: 20;
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-item {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-control:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.carousel-control.prev {
+    left: 10px;
+}
+
+.carousel-control.next {
+    right: 10px;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ========================================= */
+/* 4. Barra de Búsqueda y Filtros Desplegables */
+/* ========================================= */
+
+/* * NOTA: Esta sección no estaba en tu CSS. 
+ * Es la barra superior (search-filter-bar) que contiene el input de búsqueda.
+ * La agrego aquí para que coincida con el HTML de index.php.
+*/
+.search-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a2e; /* Fondo oscuro */
+    padding: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.search-form {
+    display: flex;
+    flex-grow: 1; /* Permite que crezca */
+    max-width: 600px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 8px 0 0 8px;
+    border: 1px solid #4a4a6e;
+    background: #2c2c4e;
+    color: white;
+    font-size: 1rem;
+    border-right: none; /* Para unir con el botón */
+}
+
+.search-submit-btn {
+    padding: 0.8rem 1.2rem;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    border: 1px solid #9b59b6;
+}
+
+/* * ESTILOS PARA LA NUEVA BARRA DE FILTROS DESPLEGABLES
+ * (Esta es la versión final que SÍ se usa)
+*/
+.filter-dropdown-bar {
+    background-color: #0f0f1e; /* Color similar a la barra de búsqueda */
+    padding: 10px 15px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: center; /* Centra el formulario */
+}
+
+#filter-form {
+    display: flex;
+    flex-wrap: wrap; /* Permite que se ajuste en pantallas pequeñas */
+    gap: 15px; /* Espacio entre grupos de filtros */
+    align-items: flex-end; /* Alinea todo en la base */
+    width: 100%;
+    max-width: 1200px; /* Ancho máximo, similar al contenedor principal */
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column; /* Etiqueta arriba, input abajo */
+    flex-grow: 1; /* Permite que crezcan */
+    min-width: 150px; /* Ancho mínimo */
+}
+
+.filter-group label {
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.filter-group select,
+.filter-group input[type="number"] {
+    padding: 8px;
+    border: 1px solid #f7f3f3;
+    border-radius: 4px;
+    font-size: 0.9em;
+    width: 100%; /* Ocupa todo el espacio del .filter-group */
+    box-sizing: border-box; /* Importante para que el padding no rompa el layout */
+    /* Estilos de fondo y color para campos oscuros */
+    background: #2c2c4e;
+    color: #e0e0e0;
+    border-color: #4a4a6e;
+}
+
+.filter-group input[type="number"] {
+    min-width: 70px;
+    flex: 1;
+}
+
+.filter-price-range {
+    display: flex;
+    flex-direction: row; /* Para que 'Min - Max' estén en línea */
+    align-items: flex-end; /* Alinea los inputs con la etiqueta */
+    flex-grow: 1.5; /* Darle un poco más de espacio */
+    min-width: 200px;
+}
+
+.filter-price-range label {
+    flex-basis: 100%; /* Hace que la etiqueta esté arriba */
+    margin-bottom: 5px;
+}
+
+.filter-price-range span {
+    margin: 0 5px;
+    padding-bottom: 8px; /* Alinear con los inputs */
+}
+
+/* Botones de Aplicar y Limpiar */
+.btn-apply-filters,
+.btn-clear-filters {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9em;
+    height: 36px; /* Misma altura que inputs */
+    line-height: 1.5;
+}
+
+.btn-apply-filters {
+    background-color: #007bff; /* Azul */
+    color: rgb(255, 255, 255);
+}
+
+.btn-clear-filters {
+    background-color: #6c757d; /* Gris */
+    color: white;
+}
+
+/* ========================================= */
+/* 5. Grid de Libros (Catálogo) */
+/* ========================================= */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 2rem;
+    margin-bottom: 3rem;
+    justify-content: center;
+}
+
+.book-card {
+    background: #1a1a2e;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(155, 89, 182, 0.3);
+}
+
+.book-link-wrapper { /* Clase para el enlace que envuelve la tarjeta */
+    text-decoration: none;
+    color: inherit;
+    display: contents; /* Permite que el enlace se ajuste al diseño flex de .book-card */
+}
+
+.book-cover {
+    width: 100%;
+    height: 350px; /* Altura fija para las portadas */
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 1.2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 2; /* Limita el título a dos líneas */
+    text-overflow: ellipsis;
+}
+
+.book-author,
+.book-category {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 0.4rem;
+}
+
+.book-price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #85a9f7;
+    margin: 0.5rem 0;
+    margin-top: auto; /* Empuja el precio y el botón hacia abajo */
+}
+
+/* ========================================= */
+/* 6. Botones de Acción (Stock, Wishlist, Login) */
+/* ========================================= */
+
+/* Contenedor para los botones de carrito y wishlist */
+.book-card-actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 1.2rem 1.2rem; 
+    margin-top: auto; /* Empuja los botones al fondo */
+}
+
+/* El formulario del carrito debe ser flexible para crecer */
+.form-add-cart {
+    flex-grow: 1; /* El formulario del carrito ocupa el espacio sobrante */
+}
+
+.btn-add-cart {
+    width: 100%; /* El botón ahora llena su contenedor (el formulario) */
+    margin-top: 0; /* Ya no necesita margen superior */
+    padding: 0.75rem;
+    background: #356ac5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    height: 48px; /* Altura fija */
+}
+
+.btn-add-cart:hover {
+    background: #b023f2;
+    transform: scale(1.05);
+}
+
+/* Botón de "Agotado" */
+.btn-out-of-stock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px; /* Misma altura que el botón de carrito */
+    padding: 8px 12px;
+    background-color: #dc3545; /* Rojo */
+    color: white;
+    border-radius: 8px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* El formulario de wishlist no debe crecer */
+.form-add-wishlist {
+    flex-shrink: 0; /* Evita que el botón de corazón se encoja */
+}
+
+/* Botón de Wishlist (Circular) */
+.btn-add-wishlist {
+    background: #eee;
+    color: #777; /* Color de corazón gris por defecto */
+    border: 1px solid #ccc;
+    border-radius: 50%; /* Círculo */
+    width: 48px;  /* Ancho (igual que alto de btn-add-cart) */
+    height: 48px; /* Alto */
+    font-size: 1.5em; /* Tamaño del corazón */
+    line-height: 46px; /* Centrar corazón */
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-add-wishlist:hover {
+    background: #e0e0e0;
+}
+
+/* ¡ESTADO ACTIVO DE WISHLIST! */
+.btn-add-wishlist.in-wishlist {
+    background-color: #ffc0cb; /* Fondo rosa pálido */
+    color: #e60026; /* Corazón rojo brillante */
+    border-color: #e60026; /* Borde rojo */
+}
+
+/* Botón para Iniciar Sesión */
+.btn-login-prompt {
+    background: #5c677d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block; 
+    text-align: center;
+    padding: 0.75rem;
+    text-decoration: none; 
+    margin-top: auto; /* Empuja el botón al fondo */
+    /* Márgenes para alinearlo con las acciones */
+    margin: 0 1.2rem 1.2rem;
+    width: calc(100% - 2.4rem); 
+}
+
+.btn-login-prompt:hover {
+    background: #7a828e;
+    transform: scale(1.05);
+}
+
+/* ========================================= */
+/* 7. Estilos de OTRAS PÁGINAS */
+/* ========================================= */
+
+/* --- Paginación --- */
+.pagination {
+    text-align: center;
+    margin: 3rem 0;
+}
+.pagination a {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    margin: 0 0.3rem;
+    background: #2c2c4e;
+    color: #ddd;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.pagination a:hover,
+.pagination a.active {
+    background: #9b59b6;
+    color: white;
+}
+
+/* --- Carrito (cart.php) --- */
+.cart-items {
+    margin: 2rem 0;
+}
+.cart-item {
+    display: flex;
+    background: #1a1a2e;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.cart-cover {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+}
+.cart-info {
+    flex: 1;
+    padding: 1rem;
+}
+.cart-info h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+}
+.cart-actions {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+}
+.btn-remove {
+    background: #e94560;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.cart-summary {
+    text-align: right;
+    margin-top: 2rem;
+}
+.btn-checkout {
+    background: #9b59b6;
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* --- Detalle del libro (book_detail.php) --- */
+.book-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin: 2rem 0;
+}
+.book-cover-large img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.book-detail-info h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+.price-detail {
+    font-size: 2rem;
+    color: #e94560;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+.btn-add-cart-large {
+    background: #9b59b6;
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    margin: 1rem 0;
+}
+.synopsis {
+    margin-top: 2rem;
+}
+
+/* --- Checkout (checkout.php) --- */
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+/* --- Pedidos (orders.php) --- */
+.order-card {
+    background: #1a1a2e;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+.status.pending {
+    color: #f39c12;
+}
+.status.completed {
+    color: #27ae60;
+}
+
+/* --- Wishlist (wishlist.php) --- */
+.btn-remove-wishlist {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #e94560; /* Color de error/peligro */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-remove-wishlist:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+.form-remove-wishlist {
+    flex-shrink: 0;
+}
+
+/* --- Perfil (profile.php) --- */
+.profile-card {
+    background: #1a1a2e;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    padding: 2rem;
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.profile-avatar-section {
+    flex: 1; /* Ocupa espacio flexible */
+    min-width: 250px; /* Ancho mínimo para esta sección */
+    text-align: center;
+    padding-right: 2rem;
+    border-right: 1px solid #2c2c4e; /* Separador visual */
+}
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #9b59b6;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 15px rgba(155, 89, 182, 0.4);
+}
+.profile-avatar-section h3 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+.upload-photo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 1rem;
+}
+.btn-secondary {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #2c2c4e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-secondary:hover {
+    background: #3a3a5a;
+}
+.btn-primary {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-primary:hover {
+    background: #b023f2;
+}
+.profile-details-section {
+    flex: 2; /* Ocupa más espacio que la sección del avatar */
+    min-width: 300px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #ddd;
+    font-weight: bold;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    background: #2c2c4e;
+    border: 1px solid #4a4a6e;
+    border-radius: 8px;
+    color: #e0e0e0;
+}
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: #9b59b6;
+    outline: none;
+}
+.section-subtitle {
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 3rem 0 1.5rem;
+    color: #fff;
+}
+
+/* Mensajes de feedback */
+.success-message {
+    background-color: #27ae60;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+.error-message {
+    background-color: #e94560;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* --- Formularios (login.php / register.php) --- */
+.form-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem; /* Espacio arriba y abajo */
+    min-height: 70vh; /* Asegura que ocupe al menos el 70% de la altura de la pantalla */
+}
+.form-box {
+    width: 100%;
+    max-width: 500px; /* Define un ancho máximo (más grande) */
+    background: #1a1a2e; /* Fondo oscuro del formulario */
+    padding: 2.5rem; /* Relleno interno (más grande) */
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.form-box h1,
+.form-box h2 {
+    text-align: center;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+}
+.form-group {
+    margin-bottom: 1.5rem; /* Espacio entre campos */
+}
+/* .form-group label (ya definido en Perfil) */
+/* .form-group input (ya definido en Perfil) */
+.btn-submit {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    background: #9b59b6; /* Color principal */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-submit:hover {
+    background: #b023f2; /* Color al pasar el ratón */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(176, 35, 242, 0.3);
+}
+.form-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #aaa;
+}
+.form-link a {
+    color: #9b59b6;
+    text-decoration: none;
+    font-weight: bold;
+}
+.form-link a:hover {
+    text-decoration: underline;
+}
+.form-group .error {
+    color: #e94560;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+.message.error {
+    background-color: #e94560;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* ========================================= */
+/* 8. Footer */
+/* ========================================= */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #111;
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+/* ========================================= */
+/* 9. Responsive Design */
+/* ========================================= */
+@media (max-width: 992px) {
+    .main-container {
+        padding: 1.5rem;
+    }
+    .carousel-container {
+        height: 50vh; /* Altura más pequeña en tablets */
+    }
+    .carousel-container.scrolled {
+        height: 20vh;
+    }
+    .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Más libros por fila */
+    }
+    .book-detail-grid,
+    .checkout-grid {
+        grid-template-columns: 1fr; /* Una columna en tablets para detalles y checkout */
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .nav-links a, .nav-links span {
+        margin: 0 0.5rem;
+        padding: 6px 12px;
+    }
+    .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* 2 o 3 columnas en móviles */
+        gap: 1.5rem;
+    }
+    .book-card .book-cover {
+        height: 280px;
+    }
+    .book-info {
+        padding: 1rem;
+    }
+    .book-title {
+        font-size: 1rem;
+    }
+    .book-price {
+        font-size: 1.2rem;
+    }
+    .carousel-container {
+        height: 40vh; /* Aún más pequeña en móviles */
+    }
+    .carousel-container.scrolled {
+        height: 15vh;
+    }
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .profile-avatar-section {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #2c2c4e;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-container {
+        padding: 1rem;
+    }
+    .book-grid {
+        grid-template-columns: 1fr 1fr; /* Fuerza 2 columnas en móviles pequeños */
+        gap: 1rem;
+    }
+    .book-cover {
+        height: 220px;
+    }
+    .carousel-container {
+        height: 30vh;
+    }
+    .carousel-container.scrolled {
+        height: 10vh;
+    }
+    .book-detail-info h1 {
+        font-size: 1.8rem;
+    }
+    .price-detail {
+        font-size: 1.6rem;
+    }
+}
