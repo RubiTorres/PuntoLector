@@ -7,7 +7,6 @@ require_once 'config.php';
 $wishlist_count = 0;
 if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
     try {
-        // --- CORREGIDO: "user_id" en lugar de "id" ---
         $stmt_count = $pdo->prepare("SELECT COUNT(*) FROM wishlist WHERE id = ?"); 
         $stmt_count->execute([$_SESSION['user_id']]);
         $wishlist_count = $stmt_count->fetchColumn();

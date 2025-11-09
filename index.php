@@ -47,17 +47,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_wishlist'])) {
     $book_id = (int)$_POST['book_id'];
     $customer_id = (int)$_SESSION['user_id']; 
 
-    // 1. Verificar si ya está en la wishlist (CORREGIDO: vuelto a 'id')
+    // 1. Verificar si ya está en la wishlist 
     $stmt_check = $pdo->prepare("SELECT COUNT(*) FROM wishlist WHERE id = ? AND IDBook = ?");
     $stmt_check->execute([$customer_id, $book_id]);
     $count = $stmt_check->fetchColumn();
 
     if ($count > 0) {
-        // 2. Si está, REMOVERLO (CORREGIDO: vuelto a 'id')
+        // 2. Si está, REMOVERLO 
         $stmt_remove = $pdo->prepare("DELETE FROM wishlist WHERE id = ? AND IDBook = ?");
         $stmt_remove->execute([$customer_id, $book_id]);
     } else {
-        // 3. Si no está, AÑADIRLO (CORREGIDO: vuelto a 'id')
+        // 3. Si no está, AÑADIRLO 
         $stmt_add = $pdo->prepare("INSERT INTO wishlist (id, IDBook) VALUES (?, ?)");
         $stmt_add->execute([$customer_id, $book_id]);
     }
@@ -86,7 +86,6 @@ $count_base_sql = "
     LEFT JOIN categories c ON bc.IDCategories = c.IDCategories
 ";
 
-// (CORREGIDO: vuelto a 'w.id')
 $select_base_sql = $count_base_sql . "
     LEFT JOIN wishlist w ON b.IDBooks = w.IDBook AND w.id = :customer_id
 ";
@@ -161,17 +160,14 @@ $sql = "
 
 $stmt = $pdo->prepare($sql);
 
-// Añadir parámetros de filtros (incluyendo :customer_id)
 foreach ($select_params as $key => &$val) { 
     $type = is_int($val) ? PDO::PARAM_INT : (is_float($val) ? PDO::PARAM_STR : PDO::PARAM_STR);
     $stmt->bindValue($key, $val, $type);
 }
 
-// Añadir parámetros de paginación
 $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
 $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 
-// Esta era la línea 174 que daba el error. Ahora debería funcionar.
 $stmt->execute();
 $books = $stmt->fetchAll();
 
@@ -340,7 +336,7 @@ include 'header.php';
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         
-        // --- CÓDIGO DEL CARRUSEL (Sin cambios) ---
+        // --- CÓDIGO DEL CARRUSEL ---
         const carouselContainer = document.querySelector('.carousel-container');
         const carouselInner = document.querySelector('.carousel-inner');
         const carouselItems = document.querySelectorAll('.carousel-item');
@@ -395,7 +391,6 @@ include 'header.php';
                 }
             });
         }
-        // --- FIN DEL CÓDIGO DEL CARRUSEL ---
 
     });
 </script>

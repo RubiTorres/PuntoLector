@@ -221,10 +221,6 @@ nav {
 /* 4. Barra de Búsqueda y Filtros Desplegables */
 /* ========================================= */
 
-/* * NOTA: Esta sección no estaba en tu CSS. 
- * Es la barra superior (search-filter-bar) que contiene el input de búsqueda.
- * La agrego aquí para que coincida con el HTML de index.php.
-*/
 .search-filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -264,8 +260,7 @@ nav {
     border: 1px solid #9b59b6;
 }
 
-/* * ESTILOS PARA LA NUEVA BARRA DE FILTROS DESPLEGABLES
- * (Esta es la versión final que SÍ se usa)
+/* * ESTILOS PARA LA BARRA DE FILTROS DESPLEGABLES
 */
 .filter-dropdown-bar {
     background-color: #0f0f1e; /* Color similar a la barra de búsqueda */
